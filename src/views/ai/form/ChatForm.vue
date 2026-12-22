@@ -163,7 +163,7 @@ export default {
       promptText: '',
       selectedModel: 'deepseek-chat',
       fields: [],
-      formInfo: { title: '', description: '', type: 1 },
+      formInfo: { title: '', description: '', type: 'ORDINARY' },
       isConnected: false,
       finalAnswer: '',
       isInThinkTag: false,
@@ -334,7 +334,7 @@ export default {
         }
         console.log('Current Vue data - fields:', this.fields, 'formInfo:', this.formInfo)
         if (this.formInfo) {
-          this.formInfo.type = 1
+          this.formInfo.type = 'ORDINARY'
         }
       } catch (error) {
         console.error('解析JSON或更新组件数据失败:', error)
@@ -350,7 +350,7 @@ export default {
       try {
         const res = await createFormRequest({
           name: this.formInfo?.title,
-          type: this.formInfo?.type || 1,
+          type: this.formInfo?.type || 'ORDINARY',
           description: this.formInfo?.description,
           fields: this.fields
         })
